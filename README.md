@@ -90,13 +90,6 @@ O modelo representa uma garra de coleta com:
 - design pensado para microgravidade: ganchos que fecham ao redor do objeto sem depender de gravidade;
 - variaveis no inicio do arquivo `.scad` para ajustar largura, comprimento, espessura, abertura e curvatura dos ganchos.
 
-Para exportar novamente o STL a partir do OpenSCAD:
-
-1. Abra `model/garra_coleta_microgravidade.scad` no OpenSCAD.
-2. Pressione `F6` para renderizar o modelo.
-3. Use `File > Export > Export as STL`.
-4. Salve como `model/garra_coleta_microgravidade.stl`.
-
 ## Imagens
 
 ### Circuito simulado no Wokwi

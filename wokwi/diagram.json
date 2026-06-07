@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "Global Maker Lab",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 20, "left": 20, "attrs": {} },
+    {
+      "type": "wokwi-servo",
+      "id": "servoEsquerdo",
+      "top": 171.8,
+      "left": 299.4,
+      "rotate": 270,
+      "attrs": { "hornColor": "orange" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoDireito",
+      "top": 171.8,
+      "left": 424.2,
+      "rotate": 270,
+      "attrs": { "hornColor": "orange" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledStatus",
+      "top": 250,
+      "left": 150,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLed",
+      "top": 250,
+      "left": 205,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-vcc", "id": "vccServo", "top": -30, "left": 245, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gndServo", "top": 330, "left": 245, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:9", "servoEsquerdo:PWM", "green", [ "v0" ] ],
+    [ "uno:10", "servoDireito:PWM", "blue", [ "v0" ] ],
+    [ "vccServo:VCC", "servoEsquerdo:V+", "red", [ "v0" ] ],
+    [ "vccServo:VCC", "servoDireito:V+", "red", [ "v0" ] ],
+    [ "gndServo:GND", "servoEsquerdo:GND", "black", [ "v0" ] ],
+    [ "gndServo:GND", "servoDireito:GND", "black", [ "v0" ] ],
+    [ "uno:GND.1", "gndServo:GND", "black", [ "v0" ] ],
+    [ "uno:13", "ledStatus:A", "green", [ "v0" ] ],
+    [ "ledStatus:C", "rLed:1", "green", [ "v0" ] ],
+    [ "rLed:2", "uno:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
